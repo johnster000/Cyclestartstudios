@@ -1,0 +1,2 @@
+/*! Cycle Start Studios - https://cyclestartstudios.com - (c) 2026 Cycle Start Studios. All rights reserved. */
+const t=[-.35,1.25,.8],o=Math.hypot(...t);export const SUN=t.map(t=>t/o);export const SUN_XZ=[-SUN[0]/SUN[1],-SUN[2]/SUN[1]];export function wallLight(t,o){const n=t*SUN[0]+o*SUN[2];return n>.3?1:n>-.1?0:-1}export function roofLight(t){const o=t[0]*SUN[0]+t[1]*SUN[1]+t[2]*SUN[2];return Math.max(-2,Math.min(1,Math.round(5*(o-.78))))}
