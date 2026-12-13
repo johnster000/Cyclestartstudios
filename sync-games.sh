@@ -23,6 +23,7 @@ bloom           johnster000/Flow           .
 buy-stove       johnster000/Buy-stove      .
 voxterra        johnster000/Collect-build  .
 allons-y        johnster000/Learn-french   www   learn
+zombie-town     johnster000/my_zombie_town .
 '
 
 # Games published as installable, offline-capable apps. Adding one here is the
