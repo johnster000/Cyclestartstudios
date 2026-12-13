@@ -1,2 +1,2 @@
 /*! Cycle Start Studios - https://cyclestartstudios.com - (c) 2026 Cycle Start Studios. All rights reserved. */
-export const ErrorCode=Object.freeze({NOT_FOUND:"NOT_FOUND",NO_BUILDINGS:"NO_BUILDINGS",NETWORK:"NETWORK",BUSY:"BUSY",SERVER:"SERVER"});export class DataError extends Error{constructor(r,e,t){super(e),this.name="DataError",this.code=r,t&&(this.cause=t)}}
+export const ErrorCode=Object.freeze({NOT_FOUND:"NOT_FOUND",NO_BUILDINGS:"NO_BUILDINGS",NETWORK:"NETWORK",BUSY:"BUSY",SERVER:"SERVER",NO_WEBGL:"NO_WEBGL"});export class DataError extends Error{constructor(r,e,t){super(e),this.name="DataError",this.code=r,t&&(this.cause=t)}}

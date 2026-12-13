@@ -112,6 +112,11 @@ kbd {
   border: 1px solid var(--border); border-bottom-width: 2px; border-radius: 0; background: #0d0c09;
 }
 .fine { margin: 1.2rem 0 0; color: #7b725f; font-size: 0.75rem; line-height: 1.45; }
+.offline-note { display: none; margin: 0.9rem 0 0; color: var(--muted); font-size: 0.85rem; line-height: 1.5; }
+.offline-note b { color: var(--text); }
+body.offline .offline-note { display: block; }
+body.offline .fine { display: none; }
+body.offline input[readonly] { color: var(--muted); }
 .touch-only { display: none; }
 body.touch .touch-only { display: flex; }
 body.touch .desktop-only { display: none; }
