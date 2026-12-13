@@ -160,6 +160,63 @@ body.in-game #hud { display: flex; }
 }
 .hp-text { position: absolute; inset: 0; display: grid; place-items: center; }
 .place { margin-top: 8px; color: var(--text); font-size: 0.85rem; }
+.stamina {
+  width: min(260px, 45vw); height: calc(var(--px, 2px) * 3); margin-top: 6px;
+  background: rgba(0, 0, 0, 0.55); box-shadow: 0 0 0 2px #000; transition: opacity 0.5s;
+}
+.stamina.full { opacity: 0; }
+.stamina-fill { height: 100%; transform-origin: left; background: #c9d24b; }
+.stamina.winded .stamina-fill { background: #8a6a2a; }
+.powers { margin-top: 8px; }
+.howto { margin: 0.9rem 0 0; color: var(--muted); font-size: 0.8rem; line-height: 1.5; }
+
+/* The round: big and red, bottom left. Pulses during the break before the next. */
+#round {
+  position: fixed; display: none; pointer-events: none;
+  left: max(18px, env(safe-area-inset-left)); bottom: max(16px, env(safe-area-inset-bottom));
+}
+body.in-game #round { display: block; }
+#round.between { animation: pulse 1s steps(2) infinite; }
+@keyframes pulse { 50% { opacity: 0.35; } }
+
+/* Cash, gun and ammo, bottom right; cash popups rise above. */
+#purse {
+  position: fixed; display: none; pointer-events: none; text-align: right;
+  right: max(18px, env(safe-area-inset-right)); bottom: max(26px, env(safe-area-inset-bottom));
+}
+body.in-game #purse { display: block; }
+#purse .ptext { margin-left: auto; }
+#gun { margin-top: calc(var(--px, 2px) * 3); }
+#ammo { margin-top: calc(var(--px, 2px) * 2); }
+#popups { position: absolute; right: 0; bottom: 100%; width: 100%; height: 0; }
+#popups .pop { position: absolute; right: 0; bottom: 0; animation: rise 0.9s steps(9) forwards; }
+@keyframes rise { to { transform: translateY(calc(var(--px, 2px) * -22)); opacity: 0; } }
+
+#announce {
+  position: fixed; left: 0; right: 0; top: 24%; display: flex; justify-content: center;
+  pointer-events: none; opacity: 0;
+}
+#announce.show { animation: announce var(--life, 2.2s) steps(12) forwards; }
+@keyframes announce { 0% { opacity: 0; transform: scale(1.4); } 8% { opacity: 1; transform: none; } 80% { opacity: 1; } 100% { opacity: 0; } }
+
+#prompt {
+  position: fixed; left: 0; right: 0; bottom: 22%; display: none; justify-content: center; pointer-events: none;
+}
+#prompt.show { display: flex; }
+#prompt .ptext { padding: calc(var(--px, 2px) * 2) calc(var(--px, 2px) * 4); background: rgba(0, 0, 0, 0.55); box-sizing: content-box; }
+
+#trunk-arrow {
+  position: fixed; left: 0; top: 0; display: none; pointer-events: none;
+  width: 0; height: 0;
+}
+body.in-game #trunk-arrow.show { display: block; }
+#trunk-arrow .tip {
+  position: absolute; left: calc(var(--px, 2px) * -6); top: calc(var(--px, 2px) * -6);
+  width: calc(var(--px, 2px) * 12); height: calc(var(--px, 2px) * 12);
+  background: #e0b94a; clip-path: polygon(100% 50%, 20% 10%, 40% 50%, 20% 90%);
+  filter: drop-shadow(1px 1px 0 #000);
+}
+#trunk-arrow .dist { position: absolute; left: 50%; top: calc(var(--px, 2px) * 8); transform: translateX(-50%); }
 .hud-right { text-align: right; }
 .hud-right .ptext { margin-left: auto; }
 .timer { margin-top: 6px; color: var(--muted); font-size: 0.85rem; }
@@ -187,6 +244,12 @@ body.in-game #hud { display: flex; }
 .icon-btn svg { width: 100%; height: 100%; }
 #fullscreen-btn { display: none; }
 body.in-game.touch.can-fullscreen #fullscreen-btn { display: block; }
+#mute-btn { display: none; top: calc(max(14px, env(safe-area-inset-top)) + 62px); right: calc(max(16px, env(safe-area-inset-right)) + 48px); }
+body.in-game #mute-btn { display: block; }
+body:not(.touch) #mute-btn { right: max(16px, env(safe-area-inset-right)); }
+#mute-btn .cross { display: none; }
+#mute-btn[aria-pressed="true"] .cross { display: inline; }
+#mute-btn[aria-pressed="true"] .waves { display: none; }
 
 /* -------------------------------------------------------------- touch controls */
 #touch-ui { display: none; }
@@ -213,6 +276,28 @@ body.in-game.touch #touch-ui { display: block; }
 }
 #attack-btn svg { width: 100%; height: 100%; }
 #attack-btn.pressed { transform: scale(0.92); filter: brightness(1.2); }
+/* The smaller buttons ringed round the fire button. */
+.tbtn {
+  position: fixed; z-index: 5; width: 62px; height: 62px; padding: 0; border-radius: 50%;
+  color: var(--text); background: rgba(22, 20, 15, 0.78); border: 3px solid; border-color: #6b6250 #0b0a07 #0b0a07 #6b6250;
+  box-shadow: 0 0 0 2px #000; touch-action: none; display: grid; place-items: center; line-height: 0;
+  --r: max(24px, env(safe-area-inset-right)); --b: max(28px, env(safe-area-inset-bottom));
+}
+.tbtn.pressed { transform: scale(0.92); filter: brightness(1.3); }
+#melee-btn { right: calc(var(--r) + 104px); bottom: var(--b); }
+#reload-btn { right: calc(var(--r) + 92px); bottom: calc(var(--b) + 74px); }
+#swap-btn { right: calc(var(--r) + 14px); bottom: calc(var(--b) + 104px); }
+#sprint-btn { right: calc(var(--r) + 178px); bottom: var(--b); }
+#sprint-btn.on { background: rgba(201, 210, 75, 0.85); color: var(--accent-ink); }
+#use-btn {
+  right: calc(var(--r) + 170px); bottom: calc(var(--b) + 84px); width: 76px; height: 76px; display: none;
+  background: rgba(224, 185, 74, 0.9); color: var(--accent-ink); border-color: #f4dc90 #7a5f1c #7a5f1c #f4dc90;
+}
+#use-btn.show { display: grid; }
+/* On touch screens the round, cash and ammo sit up top, clear of thumbs. */
+body.touch #round { bottom: auto; top: calc(max(14px, env(safe-area-inset-top)) + 96px); }
+body.touch #purse { bottom: auto; top: calc(max(14px, env(safe-area-inset-top)) + 116px); }
+body.touch #prompt { bottom: 46%; }
 /* move the credit clear of the swing button on touch screens */
 body.in-game.touch #osm-credit { right: auto; left: 0; }
 
