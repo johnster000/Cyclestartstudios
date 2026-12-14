@@ -2,7 +2,7 @@
   {
     "slug": "zombie-town",
     "title": "Zombie Town",
-    "description": "An isometric zombie survival game on a real street. Type an address and the neighbourhood is built from OpenStreetMap, with the house there as your base. Scavenge by day, board up and build defences, and live through the night when the horde comes for you.",
+    "description": "An isometric zombie survival game on a real street. Type an address and the neighbourhood is built from OpenStreetMap. Survival: the house there is your base, so scavenge by day, build defences and live through the nights. Waves: endless ammo, and they keep coming, faster every wave.",
     "thumbnail": "games/zombie-town/thumb.png?v=fff7f45c",
     "controls": "Keyboard and mouse, or touch with the on-screen stick and buttons."
   },
