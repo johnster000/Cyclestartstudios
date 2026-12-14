@@ -10,7 +10,8 @@
 //   - the skin follows the game's own world, not one style forced on all eleven
 //
 // Skins: neon (the synthwave games), cozy (lamplit pixel RPG), abyss (deep sea),
-// felt (tabletop), field (late-90s strategy), flat (deadpan comedy).
+// felt (tabletop), field (late-90s strategy), flat (deadpan comedy), press
+// (Pretty Printer, the one tool in the set).
 //
 // Rendered through headless Chromium because this container has no image
 // libraries - SVG in, PNG out, which is the right pipeline for flat vector art.
@@ -126,6 +127,15 @@ const SKINS = {
     <rect width="512" height="512" fill="url(#c)"/>
     ${place(glyph, ink, ink)}`,
 
+  // Pretty Printer: a tool, not a game - plain ink-dark ground lit from above,
+  // with the studio's green on the page.
+  press: (glyph, ink) => `
+    <defs><radialGradient id="p" cx="50%" cy="30%" r="78%">
+      <stop offset="0%" stop-color="#2e353d"/><stop offset="100%" stop-color="#121519"/>
+    </radialGradient></defs>
+    <rect width="512" height="512" fill="url(#p)"/>
+    ${place(glyph, ink, ink)}`,
+
   // Buy Stove: the joke is that it is completely ordinary.
   flat: (glyph, ink, bg) => `
     <rect width="512" height="512" fill="${bg}"/>
@@ -222,6 +232,15 @@ const G = {
     <path d="M206 262 H306 A50 50 0 1 0 290 300" fill="none" stroke-width="26"/>
     <line x1="242" y1="186" x2="274" y2="160" stroke-width="22"/>`,
 
+  // A sheet with a photo laid out dead centre, and the centre ticks it snaps to.
+  print: `
+    <path d="M150 92 H302 L362 152 V420 H150 Z" fill="none"/>
+    <path d="M302 92 V152 H362" fill="none" stroke-width="22"/>
+    <rect x="194" y="204" width="124" height="104" rx="10" fill="none" stroke-width="24"/>
+    <path d="M206 296 L242 256 L264 278 L280 264 L306 296" fill="none" stroke-width="18"/>
+    <circle cx="288" cy="232" r="11" stroke="none"/>
+    <path d="M256 128 V172 M256 340 V384 M186 256 H168 M326 256 H344" fill="none" stroke-width="18"/>`,
+
   // A stove: one burner, one oven.
   stove: `
     <rect x="120" y="248" width="272" height="164" fill="none"/>
@@ -245,6 +264,7 @@ export const ICONS = {
   'buy-stove':       SKINS.flat(G.stove,    '#1d1d1f', '#e9e4da'),
   'voxterra':        SKINS.terra(G.cube,    '#f0b03c'),
   'allons-y':        SKINS.school(G.bubble, '#fffaf3'),
+  'pretty-printer':  SKINS.press(G.print,   '#8fd657'),
 };
 
 const wrap = (body) => `<svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">${body}</svg>`;
