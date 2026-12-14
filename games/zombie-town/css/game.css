@@ -140,6 +140,20 @@ body.touch .desktop-only { display: none; }
 
 .stats { color: var(--muted); font-size: 1.05rem; margin: 0; }
 .stats b { color: var(--text); }
+/* Paused: the game is saved as soon as you pause. */
+#screen-pause h2 { color: var(--accent); text-shadow: 3px 3px 0 #000; }
+.saved { color: var(--muted); font-size: 0.9rem; margin: 0.8rem 0 0; min-height: 1.2em; }
+.saved.ok { color: #8fcf5a; }
+.saved.bad { color: var(--danger); }
+/* The start screen's Continue: the saved run, if there is one. */
+.continue {
+  display: flex; align-items: center; gap: 0.8rem; margin: 0 0 1.2rem; padding: 0.7rem;
+  background: #0d0c09; border: 2px solid; border-color: var(--bevel-lo) var(--bevel-hi) var(--bevel-hi) var(--bevel-lo);
+}
+.continue[hidden] { display: none; }
+.continue button { flex: none; }
+.continue-text { margin: 0; color: var(--muted); font-size: 0.9rem; line-height: 1.35; }
+.continue-text b { color: var(--text); }
 
 /* ---------------------------------------------------------------------- HUD */
 #hud {
