@@ -160,13 +160,6 @@ body.in-game #hud { display: flex; }
 }
 .hp-text { position: absolute; inset: 0; display: grid; place-items: center; }
 .place { margin-top: 8px; color: var(--text); font-size: 0.85rem; }
-.stamina {
-  width: min(260px, 45vw); height: calc(var(--px, 2px) * 3); margin-top: 6px;
-  background: rgba(0, 0, 0, 0.55); box-shadow: 0 0 0 2px #000; transition: opacity 0.5s;
-}
-.stamina.full { opacity: 0; }
-.stamina-fill { height: 100%; transform-origin: left; background: #c9d24b; }
-.stamina.winded .stamina-fill { background: #8a6a2a; }
 .powers { margin-top: 8px; }
 .howto { margin: 0.9rem 0 0; color: var(--muted); font-size: 0.8rem; line-height: 1.5; }
 
@@ -221,7 +214,7 @@ body.in-game #purse { display: block; }
 @keyframes note { 0% { opacity: 0; transform: translateY(calc(var(--px, 2px) * 4)); } 8% { opacity: 1; transform: none; } 75% { opacity: 1; } 100% { opacity: 0; transform: translateY(calc(var(--px, 2px) * -10)); } }
 body.touch #notes { bottom: 62%; }   /* over the player's head, clear of the thumbs */
 
-/* Level and experience: a thin bar under the stamina. */
+/* Level and experience: a thin bar under the health. */
 .xp-row { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
 .xp { width: min(160px, 28vw); height: calc(var(--px, 2px) * 2); background: rgba(0, 0, 0, 0.55); box-shadow: 0 0 0 2px #000; }
 .xp-fill { height: 100%; transform-origin: left; background: #c9d24b; }
@@ -236,12 +229,12 @@ body.touch #notes { bottom: 62%; }   /* over the player's head, clear of the thu
 }
 body.in-game #phase { display: flex; }
 #phase.blink .clock { animation: pulse 1s steps(2) infinite; }
-#phase .stash { display: none; align-items: center; gap: 6px; }
-#phase .stash.show { display: flex; }
-#phase .stash-bar { width: min(140px, 26vw); height: calc(var(--px, 2px) * 3); background: #2c0b08; box-shadow: 0 0 0 2px #000; }
-#phase .stash-fill { height: 100%; transform-origin: left; background: #8fcf5a; transition: transform 0.2s steps(4); }
-#phase .stash.low .stash-fill { background: #d0503c; }
-#phase .stash.low { animation: pulse 0.6s steps(2) infinite; }
+#phase .door { display: none; align-items: center; gap: 6px; }
+#phase .door.show { display: flex; }
+#phase .door-bar { width: min(140px, 26vw); height: calc(var(--px, 2px) * 3); background: #2c0b08; box-shadow: 0 0 0 2px #000; }
+#phase .door-fill { height: 100%; transform-origin: left; background: #8fcf5a; transition: transform 0.2s steps(4); }
+#phase .door.low .door-fill { background: #d0503c; }
+#phase .door.low { animation: pulse 0.6s steps(2) infinite; }
 @media (max-width: 700px) {
   /* Narrow screens: the clock drops under the health bar's column, on the right. */
   #phase { left: auto; right: max(16px, env(safe-area-inset-right)); transform: none; top: calc(max(14px, env(safe-area-inset-top)) + 40px); align-items: flex-end; }
@@ -370,8 +363,6 @@ body.in-game.touch #touch-ui { display: block; }
 #melee-btn { right: calc(var(--r) + 104px); bottom: var(--b); }
 #reload-btn { right: calc(var(--r) + 92px); bottom: calc(var(--b) + 74px); }
 #swap-btn { right: calc(var(--r) + 14px); bottom: calc(var(--b) + 104px); }
-#sprint-btn { right: calc(var(--r) + 178px); bottom: var(--b); }
-#sprint-btn.on { background: rgba(201, 210, 75, 0.85); color: var(--accent-ink); }
 #use-btn {
   right: calc(var(--r) + 170px); bottom: calc(var(--b) + 84px); width: 76px; height: 76px; display: none;
   background: rgba(224, 185, 74, 0.9); color: var(--accent-ink); border-color: #f4dc90 #7a5f1c #7a5f1c #f4dc90;
