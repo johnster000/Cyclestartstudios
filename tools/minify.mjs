@@ -17,6 +17,8 @@
 //   - A game whose whole program is one inline classic <script> is wrapped in an
 //     IIFE first, which makes its top level private and safe to mangle.
 //   - An inline <script type="module"> already has a private top level.
+//   - Inline <script> blocks that are not JavaScript (an import map, JSON data)
+//     are left exactly as written.
 //
 // Usage: node tools/minify.mjs games/<slug> [...]
 
@@ -77,6 +79,12 @@ const FIRST_PARTY_VENDOR = new Set(['voxterra.js']);
 
 const isVendor = (p) => p.split(sep).includes('vendor');
 
+// A <script> runs as JavaScript when it has no type, type="module", or a JS MIME type.
+const isJSType = (attrs) => {
+  const type = (attrs.match(/\btype\s*=\s*["']?([^"'\s>]+)/i)?.[1] || '').toLowerCase();
+  return !type || type === 'module' || /^(text|application)\/(x-)?(java|ecma)script$/.test(type);
+};
+
 const skip = (p) =>
   FIRST_PARTY_VENDOR.has(basename(p))
     ? false
@@ -105,7 +113,11 @@ async function run(gameDir) {
     before += html.length;
 
     // Minify each inline <script> ourselves so module vs classic is handled right.
-    const blocks = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)];
+    // Only JavaScript goes to terser: an import map or a JSON data block
+    // (type="importmap", "application/json", "application/ld+json") is not JS
+    // and would fail to parse, so those are left exactly as written.
+    const blocks = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)]
+      .filter(([, attrs]) => isJSType(attrs));
     for (const m of blocks.reverse()) {
       const [whole, attrs, body] = m;
       if (/\bsrc=/i.test(attrs) || !body.trim()) continue;

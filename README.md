@@ -7,6 +7,7 @@ can use free in your browser, on a phone or a desktop. No ads, no purchases, no 
 
 | Game | What it is |
 |------|------------|
+| [Zombie Town](https://cyclestartstudios.com/games/zombie-town/) | An isometric zombie survival game on a real street, built from OpenStreetMap. |
 | [Bloom](https://cyclestartstudios.com/games/bloom/) | A quiet game about a creature in a deep sea. |
 | [Pocket Dungeons](https://cyclestartstudios.com/games/pocket-dungeons/) | A cozy turn-based isometric pixel-art RPG. |
 | [Anvil & Acre](https://cyclestartstudios.com/games/anvil-acre/) | An isometric real-time strategy game. |

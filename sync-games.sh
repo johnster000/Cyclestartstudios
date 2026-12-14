@@ -26,6 +26,7 @@ buy-stove       johnster000/Buy-stove      .
 voxterra        johnster000/Collect-build  .
 allons-y        johnster000/Learn-french   www   learn
 pretty-printer  johnster000/pretty_printer www   apps
+zombie-town     johnster000/my_zombie_town .
 '
 
 # Games published as installable, offline-capable apps. Adding one here is the

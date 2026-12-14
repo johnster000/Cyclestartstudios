@@ -1,0 +1,2 @@
+/*! Cycle Start Studios - https://cyclestartstudios.com - (c) 2026 Cycle Start Studios. All rights reserved. */
+const o=6378137,t=Math.PI/180;export function makeProjection(n,a){const c=o*t*Math.cos(n*t),e=o*t;return{lat0:n,lon0:a,toLocal:o=>[(o[0]-a)*c,-(o[1]-n)*e],toLonLat:(o,t)=>[a+o/c,n-t/e]}}
