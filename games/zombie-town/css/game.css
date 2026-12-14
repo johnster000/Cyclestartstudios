@@ -200,23 +200,106 @@ body.in-game #purse { display: block; }
 @keyframes announce { 0% { opacity: 0; transform: scale(1.4); } 8% { opacity: 1; transform: none; } 80% { opacity: 1; } 100% { opacity: 0; } }
 
 #prompt {
-  position: fixed; left: 0; right: 0; bottom: 22%; display: none; justify-content: center; pointer-events: none;
+  position: fixed; left: 0; right: 0; bottom: 22%; display: none; flex-direction: column; align-items: center;
+  gap: calc(var(--px, 2px) * 1); pointer-events: none;
 }
 #prompt.show { display: flex; }
 #prompt .ptext { padding: calc(var(--px, 2px) * 2) calc(var(--px, 2px) * 4); background: rgba(0, 0, 0, 0.55); box-sizing: content-box; }
+#prompt .sub .ptext { padding-top: calc(var(--px, 2px) * 1); padding-bottom: calc(var(--px, 2px) * 1); }
+#prompt .bar {
+  width: calc(var(--px, 2px) * 80); height: calc(var(--px, 2px) * 3);
+  background: rgba(0, 0, 0, 0.6); box-shadow: 0 0 0 calc(var(--px, 2px) * 1) #000;
+}
+#prompt .bar[hidden], #prompt .sub[hidden] { display: none; }
+#prompt .bar-fill { height: 100%; transform-origin: left; background: #e0b94a; }
+/* Short notes over the prompt: what you found, what you stashed. */
+#notes {
+  position: fixed; left: 0; right: 0; bottom: calc(22% + var(--px, 2px) * 36); height: 0;
+  display: flex; flex-direction: column-reverse; align-items: center; pointer-events: none;
+}
+#notes .note { animation: note 2.4s steps(16) forwards; margin-top: calc(var(--px, 2px) * 1); }
+@keyframes note { 0% { opacity: 0; transform: translateY(calc(var(--px, 2px) * 4)); } 8% { opacity: 1; transform: none; } 75% { opacity: 1; } 100% { opacity: 0; transform: translateY(calc(var(--px, 2px) * -10)); } }
+body.touch #notes { bottom: 62%; }   /* over the player's head, clear of the thumbs */
 
-#trunk-arrow {
+/* Level and experience: a thin bar under the stamina. */
+.xp-row { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
+.xp { width: min(160px, 28vw); height: calc(var(--px, 2px) * 2); background: rgba(0, 0, 0, 0.55); box-shadow: 0 0 0 2px #000; }
+.xp-fill { height: 100%; transform-origin: left; background: #c9d24b; }
+.xp-row.points .xp-text { animation: pulse 1s steps(2) infinite; }
+.supplies { margin-top: 8px; }
+.pack { margin-top: 4px; }
+
+/* The clock, top middle; your home's health under it at night. */
+#phase {
+  position: fixed; left: 50%; transform: translateX(-50%); top: max(14px, env(safe-area-inset-top));
+  display: none; flex-direction: column; align-items: center; gap: 6px; pointer-events: none;
+}
+body.in-game #phase { display: flex; }
+#phase.blink .clock { animation: pulse 1s steps(2) infinite; }
+#phase .stash { display: none; align-items: center; gap: 6px; }
+#phase .stash.show { display: flex; }
+#phase .stash-bar { width: min(140px, 26vw); height: calc(var(--px, 2px) * 3); background: #2c0b08; box-shadow: 0 0 0 2px #000; }
+#phase .stash-fill { height: 100%; transform-origin: left; background: #8fcf5a; transition: transform 0.2s steps(4); }
+#phase .stash.low .stash-fill { background: #d0503c; }
+#phase .stash.low { animation: pulse 0.6s steps(2) infinite; }
+@media (max-width: 700px) {
+  /* Narrow screens: the clock drops under the health bar's column, on the right. */
+  #phase { left: auto; right: max(16px, env(safe-area-inset-right)); transform: none; top: calc(max(14px, env(safe-area-inset-top)) + 40px); align-items: flex-end; }
+}
+
+/* ---------------------------------------------------------------- base menu */
+.base-panel { z-index: 20; background: rgba(6, 6, 10, 0.55); }
+.base-panel .panel { width: min(720px, 100%); max-height: calc(100dvh - 2rem); overflow-y: auto; padding: 1.2rem 1.4rem 1.1rem; }
+.bp-head { display: flex; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
+.bp-head .bp-day { margin-left: auto; }
+.bp-x { padding: 0.1rem 0.7rem; font-size: 1.4rem; line-height: 1.2; }
+.bp-head h2 { margin-bottom: 0.4rem; color: #8fcf5a; }
+.bp-day { color: var(--muted); font-size: 0.85rem; }
+.bp-stash { display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; padding: 0.5rem 0.7rem; background: #0d0c09; font-size: 0.9rem; }
+.bp-stash .k { color: var(--muted); }
+.bp-stash b { color: var(--text); }
+.base-panel h3 { margin: 1rem 0 0.4rem; color: var(--accent); font-weight: 400; }
+.base-panel .hint { margin: 0 0 0.5rem; color: var(--muted); font-size: 0.8rem; line-height: 1.4; }
+.base-panel .hint b { color: #e0b94a; }
+.bp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 0.5rem; }
+.bp-item {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 0.25rem; text-align: left;
+  padding: 0.55rem 0.7rem; text-transform: none; letter-spacing: 0; font-weight: 400;
+  color: var(--text); background: #2a261e; border-color: var(--bevel-hi) var(--bevel-lo) var(--bevel-lo) var(--bevel-hi);
+}
+.bp-item .ptext { margin: 0; }
+.bp-item .cost { color: #e0b94a; font-size: 0.8rem; }
+.bp-item .text { color: var(--muted); font-size: 0.75rem; line-height: 1.35; }
+.bp-item.short { opacity: 0.55; }
+.bp-item.short .cost { color: #d0503c; }
+.bp-item.on { outline: 2px solid var(--accent); }
+.bp-skills { display: grid; gap: 0.35rem; }
+.bp-skill { display: flex; align-items: center; gap: 0.6rem; padding: 0.35rem 0.5rem; background: #0d0c09; }
+.bp-skill .sk { flex: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 0.2rem 0.6rem; font-size: 0.85rem; }
+.bp-skill .sk .name { color: var(--text); min-width: 7.5rem; }
+.bp-skill .sk .text { flex-basis: 100%; color: var(--muted); font-size: 0.75rem; }
+.bp-skill .pips { display: inline-flex; gap: 3px; }
+.bp-skill .pips i { width: 10px; height: 10px; border: 2px solid #6b6250; }
+.bp-skill .pips i.on { background: var(--accent); border-color: var(--accent); }
+.bp-skill .plus { width: 2.4rem; height: 2.4rem; padding: 0; font-size: 1.3rem; line-height: 1; }
+.bp-skill .plus.short { opacity: 0.45; }
+.bp-skill .plus:disabled { opacity: 0.2; cursor: default; }
+#night-btn { background: #6f2a22; color: var(--text); border-color: #a0483c #3a120d #3a120d #a0483c; }
+#night-btn[hidden] { display: none; }
+
+.edge-arrow {
   position: fixed; left: 0; top: 0; display: none; pointer-events: none;
   width: 0; height: 0;
 }
-body.in-game #trunk-arrow.show { display: block; }
-#trunk-arrow .tip {
+body.in-game .edge-arrow.show { display: block; }
+.edge-arrow .tip {
   position: absolute; left: calc(var(--px, 2px) * -6); top: calc(var(--px, 2px) * -6);
   width: calc(var(--px, 2px) * 12); height: calc(var(--px, 2px) * 12);
   background: #e0b94a; clip-path: polygon(100% 50%, 20% 10%, 40% 50%, 20% 90%);
   filter: drop-shadow(1px 1px 0 #000);
 }
-#trunk-arrow .dist { position: absolute; left: 50%; top: calc(var(--px, 2px) * 8); transform: translateX(-50%); }
+#home-arrow .tip { background: #8fcf5a; }
+.edge-arrow .dist { position: absolute; left: 50%; top: calc(var(--px, 2px) * 8); transform: translateX(-50%); }
 .hud-right { text-align: right; }
 .hud-right .ptext { margin-left: auto; }
 .timer { margin-top: 6px; color: var(--muted); font-size: 0.85rem; }
@@ -294,6 +377,18 @@ body.in-game.touch #touch-ui { display: block; }
   background: rgba(224, 185, 74, 0.9); color: var(--accent-ink); border-color: #f4dc90 #7a5f1c #7a5f1c #f4dc90;
 }
 #use-btn.show { display: grid; }
+#base-btn, #heal-btn { display: none; }
+#base-btn { right: calc(var(--r) + 14px); bottom: calc(var(--b) + 180px); background: rgba(70, 110, 50, 0.9); }
+#heal-btn { right: calc(var(--r) + 92px); bottom: calc(var(--b) + 150px); background: rgba(140, 40, 34, 0.9); }
+#base-btn.show, #heal-btn.show { display: grid; }
+/* Building: place, turn and done take the place of fire, bash and reload. */
+#place-btn, #turn-btn, #done-btn { display: none; }
+body.building #place-btn, body.building #turn-btn, body.building #done-btn { display: grid; }
+body.building #attack-btn, body.building #melee-btn, body.building #reload-btn, body.building #swap-btn, body.building #use-btn { display: none; }
+#place-btn { right: max(24px, env(safe-area-inset-right)); bottom: max(28px, env(safe-area-inset-bottom)); width: 92px; height: 92px;
+  background: rgba(143, 207, 90, 0.9); color: var(--accent-ink); }
+#turn-btn { right: calc(var(--r) + 104px); bottom: var(--b); }
+#done-btn { right: calc(var(--r) + 92px); bottom: calc(var(--b) + 74px); }
 /* On touch screens the round, cash and ammo sit up top, clear of thumbs. */
 body.touch #round { bottom: auto; top: calc(max(14px, env(safe-area-inset-top)) + 96px); }
 body.touch #purse { bottom: auto; top: calc(max(14px, env(safe-area-inset-top)) + 116px); }
