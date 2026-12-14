@@ -352,7 +352,8 @@ body.in-game .edge-arrow.show { display: block; }
   position: fixed; right: 0; bottom: 0; z-index: 10; padding: 3px 8px;
   font-size: 11px; color: #d8d0bb; background: rgba(0, 0, 0, 0.7); text-decoration: none;
 }
-#osm-credit:hover { text-decoration: underline; }
+#osm-credit a { color: inherit; text-decoration: none; }
+#osm-credit a:hover { text-decoration: underline; }
 
 .noscript { position: fixed; inset: 0; display: grid; place-items: center; }
 
