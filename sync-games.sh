@@ -1,5 +1,5 @@
 #!/usr/bin/env sh
-# Pull the latest web build of each game (and learning app) into <folder>/<slug>/.
+# Pull the latest web build of each game (and learning app, and tool) into <folder>/<slug>/.
 # Usage: ./sync-games.sh            sync everything
 #        ./sync-games.sh allons-y   sync only the slugs named (leaves the others untouched)
 #        GAMES_SRC=/path/to/parent ./sync-games.sh   use existing local clones
@@ -8,7 +8,9 @@ cd "$(dirname "$0")"
 
 # slug | repo | subfolder inside the repo that holds the playable web build | site folder
 # The site folder is games/ unless a fourth column says otherwise: learn/ holds the
-# Learning section (games.json marks those entries with "section": "learning").
+# learning apps and apps/ holds the tools (games.json marks those entries with
+# "section": "learning" or "section": "tools"; both show on the Learning & Tools tab).
+# Not tools/: that folder is this site's own build scripts.
 GAMES='
 neon-horde      johnster000/Neon-Horde      www
 catdoku         johnster000/Catdoku         www
@@ -23,11 +25,12 @@ bloom           johnster000/Flow           .
 buy-stove       johnster000/Buy-stove      .
 voxterra        johnster000/Collect-build  .
 allons-y        johnster000/Learn-french   www   learn
+pretty-printer  johnster000/pretty_printer www   apps
 '
 
 # Games published as installable, offline-capable apps. Adding one here is the
 # only switch: tools/make-icons.mjs has already drawn icons for every game.
-PWA_GAMES='neon-serpent neon-horde catdoku snap-shuffle traffic-jam way-out pocket-dungeons pocket-dice anvil-acre bloom buy-stove voxterra allons-y'
+PWA_GAMES='neon-serpent neon-horde catdoku snap-shuffle traffic-jam way-out pocket-dungeons pocket-dice anvil-acre bloom buy-stove voxterra allons-y pretty-printer'
 
 # Optional list of slugs to sync. Check them up front so a typo fails loudly
 # instead of silently syncing nothing.

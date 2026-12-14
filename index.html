@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Cycle Start Studios</title>
-  <meta name="description" content="Games and learning apps by Cycle Start Studios. Play and learn free in your browser.">
+  <meta name="description" content="Games, learning apps and tools by Cycle Start Studios. Free in your browser.">
   <link rel="icon" href="favicon.ico" sizes="64x64">
   <link rel="apple-touch-icon" href="assets/logo.png">
   <meta property="og:title" content="Cycle Start Studios">
-  <meta property="og:description" content="Games and learning apps by Cycle Start Studios. Play and learn free in your browser.">
+  <meta property="og:description" content="Games, learning apps and tools by Cycle Start Studios. Free in your browser.">
   <meta property="og:image" content="https://cyclestartstudios.com/assets/logo.png">
   <style>
     :root {
@@ -38,7 +38,7 @@
     .social a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     .social svg { width: 22px; height: 22px; display: block; }
     main { max-width: 1100px; margin: 0 auto; padding: 2rem 1rem 4rem; }
-    /* Category tabs (Games, Learning). Same type as the old section headings. */
+    /* Category tabs (Games, Learning & Tools). Same type as the old section headings. */
     .tabs { display: flex; gap: 0.25rem; border-bottom: 1px solid var(--border); }
     .tab { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 0.55rem;
       padding: 0.75rem 1.1rem; margin-bottom: -1px; border-bottom: 2px solid transparent;
@@ -51,7 +51,11 @@
     .tab .count { font-size: 0.72rem; letter-spacing: 0; line-height: 1; padding: 0.2rem 0.45rem;
       border: 1px solid var(--border); border-radius: 999px; color: var(--muted); }
     .tab[aria-selected="true"] .count { border-color: var(--accent); color: var(--accent); }
-    @media (max-width: 520px) { .tab { flex: 1; justify-content: center; padding: 0.75rem 0.5rem; } }
+    /* Tabs share the row by the length of their labels and never wrap: "Learning &
+       Tools" is long for half a phone, so the type tightens on narrow screens instead. */
+    @media (max-width: 520px) { .tab { flex: 1 1 auto; justify-content: center; padding: 0.75rem 0.3rem; white-space: nowrap; } }
+    @media (max-width: 420px) { .tab { font-size: 0.8rem; letter-spacing: 0.05em; gap: 0.35rem; } }
+    @media (max-width: 350px) { .tab { font-size: 0.72rem; letter-spacing: 0.02em; } .tab .count { padding: 0.15rem 0.35rem; } }
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1.25rem; margin-top: 1.5rem; }
     .card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; overflow: hidden;
       display: flex; flex-direction: column; transition: transform .15s ease, border-color .15s ease; }
@@ -94,18 +98,18 @@
 
   <main>
     <!-- One tab per category. A tab appears once games.json has an entry for it;
-         #learning in the URL opens that tab directly. -->
+         #learning (or #tools) in the URL opens the Learning & Tools tab directly. -->
     <div class="tabs" role="tablist" aria-label="Categories">
       <button class="tab" type="button" role="tab" id="tab-games" data-section="games"
               aria-controls="panel-games" aria-selected="true">Games <span class="count" hidden></span></button>
       <button class="tab" type="button" role="tab" id="tab-learning" data-section="learning"
-              aria-controls="panel-learning" aria-selected="false" tabindex="-1" hidden>Learning <span class="count" hidden></span></button>
+              aria-controls="panel-learning" aria-selected="false" tabindex="-1" hidden>Learning &amp; Tools <span class="count" hidden></span></button>
     </div>
     <div role="tabpanel" id="panel-games" aria-labelledby="tab-games">
       <div id="games" class="grid" aria-live="polite"></div>
     </div>
     <div role="tabpanel" id="panel-learning" aria-labelledby="tab-learning" hidden>
-      <p class="lede">Practice for school, made to feel like a game. Free, with no ads and no accounts.</p>
+      <p class="lede">Practice for school that feels like a game, and handy tools for home. Free, with no ads and no accounts.</p>
       <div id="learning" class="grid" aria-live="polite"></div>
     </div>
   </main>
@@ -115,12 +119,16 @@
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();
 
-    // Each games.json entry is a game unless it says "section": "learning".
-    // Learning apps live under learn/<slug>/, games under games/<slug>/.
+    // Each games.json entry is a game unless it says "section": "learning" or
+    // "section": "tools". Learning apps live under learn/<slug>/, tools under
+    // apps/<slug>/ and games under games/<slug>/. Learning apps and tools share
+    // the Learning & Tools tab.
     const SECTIONS = {
       games:    { grid: 'games',    folder: 'games/', button: 'Play' },
       learning: { grid: 'learning', folder: 'learn/', button: 'Start' },
+      tools:    { grid: 'learning', folder: 'apps/',  button: 'Open' },
     };
+    const TAB_OF = { games: 'games', learning: 'learning', tools: 'learning' };
 
     // ---- Tabs ----------------------------------------------------------
     const tabs = [...document.querySelectorAll('[role="tab"]')];
@@ -140,7 +148,7 @@
     }
 
     function tabFromUrl() {
-      const want = location.hash.slice(1);
+      const want = { tools: 'learning' }[location.hash.slice(1)] || location.hash.slice(1);
       return shown().some((t) => t.dataset.section === want) ? want : 'games';
     }
 
@@ -185,8 +193,9 @@
     fetch('games.json', { cache: 'no-cache' })
       .then(r => r.json())
       .then(entries => {
-        const games = entries.filter(g => g.section !== 'learning');
-        const learning = entries.filter(g => g.section === 'learning');
+        const sectionOf = (g) => (SECTIONS[g.section] ? g.section : 'games');
+        const games = entries.filter(g => TAB_OF[sectionOf(g)] === 'games');
+        const learning = entries.filter(g => TAB_OF[sectionOf(g)] === 'learning');
 
         const grid = document.getElementById('games');
         if (!games.length) grid.outerHTML = '<div class="empty">No games yet. Check back soon.</div>';
@@ -196,7 +205,7 @@
         if (learning.length) {
           document.getElementById('tab-learning').hidden = false;
           const lgrid = document.getElementById('learning');
-          for (const g of learning) lgrid.appendChild(card(g, SECTIONS.learning));
+          for (const g of learning) lgrid.appendChild(card(g, SECTIONS[sectionOf(g)]));
           setCount('learning', learning.length);
         }
         selectTab(tabFromUrl(), { updateUrl: false });

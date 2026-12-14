@@ -1,7 +1,7 @@
 # Cycle Start Studios
 
-The website for [cyclestartstudios.com](https://cyclestartstudios.com) — a few games you can play free in
-your browser, on a phone or a desktop. No ads, no purchases, no timers.
+The website for [cyclestartstudios.com](https://cyclestartstudios.com) — a few games, learning apps and tools you
+can use free in your browser, on a phone or a desktop. No ads, no purchases, no timers.
 
 ## Play
 
@@ -25,8 +25,16 @@ your browser, on a phone or a desktop. No ads, no purchases, no timers.
 |-----|------------|
 | [Allons-y!](https://cyclestartstudios.com/learn/allons-y/) | French practice for kids in Ontario French Immersion, Grades 1–8. |
 
-Each game and learning app is developed in its own repository. This one holds the site itself and a copy of each one's
-playable web build: games in `games/`, learning apps in `learn/`.
+## Tools
+
+| App | What it is |
+|-----|------------|
+| [Pretty Printer](https://cyclestartstudios.com/apps/pretty-printer/) | Lay out photos on a page and print them at their true size. |
+
+Learning apps and tools share the **Learning & Tools** tab on the homepage.
+
+Each game, learning app and tool is developed in its own repository. This one holds the site itself and a copy of each
+one's playable web build: games in `games/`, learning apps in `learn/`, tools in `apps/`.
 
 ---
 

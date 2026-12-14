@@ -90,5 +90,13 @@
     "description": "Bite-sized French practice for kids in Ontario French Immersion, Grades 1 to 8. Listening, speaking, reading and writing lessons that follow the Ontario curriculum, with streaks, badges, a parent dashboard and no accounts.",
     "thumbnail": "learn/allons-y/thumb.png?v=ae68ef47",
     "controls": "Tap or click. Speaking exercises use the microphone (optional)."
+  },
+  {
+    "slug": "pretty-printer",
+    "section": "tools",
+    "title": "Pretty Printer",
+    "description": "Lay out photos on a page and print them at their true size. Pick the paper, then crop, rotate, mirror, draw, add text and repeat a photo across the page, with everything snapping to the center. Save a PDF or print. Works offline, and your photos never leave your device.",
+    "thumbnail": "apps/pretty-printer/thumb.png?v=f772c789",
+    "controls": "Drag to move, pinch to size and turn. Touch, mouse or pen."
   }
 ]
