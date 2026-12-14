@@ -317,3 +317,6 @@ textarea:focus { outline: none; border-color: var(--accent); }
   .print-page:last-child { break-after: auto; page-break-after: auto; }
   .print-page img { display: block; }
 }
+
+/* Share / comment buttons from the Claude artifact viewer (only shown there). */
+.host-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 12px; --claude-background: #262a30; --claude-color: #e9ecef; --claude-radius: 12px; --claude-height: 44px; }
